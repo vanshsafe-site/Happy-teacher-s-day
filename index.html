@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Teacher's Day ✨ - From Vansh</title>
+  <style>
+    :root{
+      --bg1:#0a0f1e; 
+      --bg2:#1a1f3a;
+      --bg3:#2a2f4a;
+      --accent:#10f5a8; /* vibrant mint */
+      --accent-2:#ff6b9d; /* hot pink */
+      --accent-3:#4dabf7; /* electric blue */
+      --accent-4:#ffd43b; /* golden yellow */
+      --accent-5:#9775fa; /* purple */
+      --card:#0e1328ee; 
+      --text:#ffffff;
+      --muted:#b9c7ff;
+      --glow:#a78bfa77;
+      --shadow:#000000aa;
+    }
+    
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    
+    body{
+      margin:0; font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color:var(--text);
+      background: 
+        radial-gradient(circle at 15% 20%, #1a237e33 0%, transparent 50%),
+        radial-gradient(circle at 85% 80%, #4a148c33 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, #0d47a133 0%, transparent 50%),
+        linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      overflow-x:hidden;
+      min-height:100vh;
+    }
+
+    /* Enhanced animated background */
+    .bg-orb{
+      position:fixed; inset:-30vmax; pointer-events:none; 
+      filter: blur(80px) saturate(150%);
+      background: conic-gradient(from 0deg,
+        #7c3aed44, #22d3ee44, #10b98144, #f59e0b44, 
+        #ef444444, #8b5cf644, #06d6a044, #7c3aed44);
+      animation: spin 25s linear infinite, pulse 8s ease-in-out infinite;
+      opacity:.7;
+    }
+    
+    .bg-orb::before{
+      content:''; position:absolute; inset:20%; 
+      background: radial-gradient(circle, #ffffff11, transparent 60%);
+      border-radius:50%; animation: breathe 6s ease-in-out infinite;
+    }
+    
+    @keyframes spin{ to{ transform: rotate(360deg) } }
+    @keyframes pulse{ 0%,100%{ opacity:.7 } 50%{ opacity:.9 } }
+    @keyframes breathe{ 0%,100%{ transform: scale(1) } 50%{ transform: scale(1.2) } }
+
+    .container{
+      position:relative; min-height:100vh; display:grid; place-items:center; 
+      padding:24px; perspective:1200px;
+    }
+
+    .card{
+      width:min(900px, 95vw); max-width:900px;
+      background: linear-gradient(145deg, 
+        #121739dd, #0b112ddd, #1a2140dd);
+      border:2px solid;
+      border-image: linear-gradient(45deg, #ffffff22, #9775fa44, #10f5a844, #ff6b9d44) 1;
+      box-shadow: 
+        0 25px 80px var(--shadow),
+        inset 0 1px 0 #ffffff1a,
+        inset 0 -1px 0 #ffffff0a,
+        0 0 60px #7c3aed22;
+      border-radius: 28px;
+      padding: clamp(24px, 5vw, 48px);
+      position:relative; overflow:hidden;
+      transform-style: preserve-3d;
+      transition: all .3s cubic-bezier(.4,0,.2,1);
+      backdrop-filter: blur(20px);
+    }
+
+    .card::before{
+      content:''; position:absolute; inset:-2px;
+      background: linear-gradient(45deg, #7c3aed, #22d3ee, #10b981, #f59e0b);
+      border-radius: 28px; z-index:-1; opacity:0;
+      transition: opacity .3s ease;
+    }
+
+    .card:hover::before{ opacity:.3 }
+
+    .shine{
+      position:absolute; inset: -50%;
+      background: 
+        radial-gradient(circle 600px at var(--mx,50%) var(--my,0%), 
+        #ffffff18, #9775fa11 40%, transparent 70%);
+      pointer-events:none; mix-blend-mode: overlay;
+      transition: all 400ms cubic-bezier(.4,0,.2,1);
+      filter: blur(1px);
+    }
+
+    .header{
+      display:flex; align-items:center; justify-content:space-between; 
+      gap:16px; margin-bottom:8px; flex-wrap:wrap;
+    }
+
+    .date-badge{ 
+      display:flex; align-items:center; gap:8px;
+      padding:10px 16px; 
+      background: linear-gradient(135deg, #ffffff1a, #ffffff0a);
+      border:1px solid #ffffff22; 
+      border-radius:20px; 
+      backdrop-filter: blur(10px);
+      font-size:13px; font-weight:600; 
+      letter-spacing:.05em; text-transform: uppercase; 
+      color: var(--muted);
+      animation: glow-pulse 3s ease-in-out infinite;
+    }
+
+    .student-info{
+      text-align:right; font-size:12px; color:var(--muted);
+      opacity:.8; font-weight:500; letter-spacing:.02em;
+    }
+
+    @keyframes glow-pulse{ 
+      0%,100%{ box-shadow: 0 0 20px #9775fa22 } 
+      50%{ box-shadow: 0 0 30px #9775fa44 } 
+    }
+
+    h1{
+      margin:20px 0 8px; 
+      font-size: clamp(36px, 7vw, 64px);
+      line-height:1.05; font-weight:900; 
+      letter-spacing: -.02em;
+      text-shadow: 0 8px 32px #00000066;
+      position:relative;
+    }
+
+    .gradient-text{ 
+      background: linear-gradient(120deg, 
+        var(--accent) 0%, var(--accent-2) 25%, 
+        var(--accent-3) 50%, var(--accent-4) 75%, var(--accent-5) 100%);
+      background-size: 300% 100%; 
+      -webkit-background-clip:text; background-clip:text; 
+      color: transparent;
+      animation: gradientMove 12s ease-in-out infinite;
+      filter: drop-shadow(0 4px 12px #9775fa44);
+    }
+
+    @keyframes gradientMove { 
+      0%,100%{ background-position: 0% 50% } 
+      50%{ background-position: 100% 50% } 
+    }
+
+    .type{ 
+      display:inline-block; 
+      border-right: 3px solid var(--accent); 
+      white-space:nowrap; overflow:hidden;
+      animation: blink-caret 1.2s step-end infinite;
+    }
+
+    @keyframes blink-caret{ 
+      0%,50%{ border-color: var(--accent) } 
+      51%,100%{ border-color: transparent } 
+    }
+
+    .subtitle{
+      font-size: clamp(16px, 3vw, 20px);
+      color: var(--accent-3);
+      font-weight:600; margin-top:4px;
+      opacity:.9; letter-spacing:.01em;
+    }
+
+    .msg{ 
+      margin-top:24px; 
+      font-size: clamp(17px, 3vw, 22px); 
+      color: var(--muted); 
+      line-height:1.7;
+      text-shadow: 0 2px 8px #00000033;
+      font-weight:400;
+    }
+
+    .thanks{
+      margin-top:24px; 
+      font-size: clamp(20px, 3.5vw, 26px); 
+      font-weight:800;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip:text; background-clip:text;
+      color: transparent;
+      text-shadow: none;
+    }
+
+    .sign{ 
+      margin-top:20px; 
+      font-style:italic; 
+      opacity:.9;
+      font-size: clamp(16px, 2.5vw, 19px);
+      color: var(--accent-3);
+      font-weight:500;
+    }
+
+    .actions{ 
+      margin-top:32px; 
+      display:flex; gap:16px; flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .btn{
+      cursor:pointer; border:none; 
+      padding:14px 24px; border-radius:16px; 
+      font-weight:700; font-size:15px;
+      position:relative; overflow:hidden;
+      transition: all .25s cubic-bezier(.4,0,.2,1);
+      text-transform:uppercase; letter-spacing:.02em;
+      min-width:140px;
+    }
+
+    .btn::before{
+      content:''; position:absolute; inset:0;
+      background: linear-gradient(45deg, transparent, #ffffff22, transparent);
+      transform: translateX(-100%);
+      transition: transform .6s ease;
+    }
+
+    .btn:hover::before{ transform: translateX(100%) }
+
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), var(--accent-3));
+      color: var(--bg1);
+      box-shadow: 0 8px 32px #10f5a833;
+    }
+
+    .btn.primary:hover{ 
+      transform: translateY(-3px) scale(1.02); 
+      box-shadow: 0 12px 40px #10f5a855;
+    }
+
+    .btn.secondary{
+      background: linear-gradient(135deg, #ffffff15, #ffffff08);
+      color: var(--text);
+      border: 1px solid #ffffff22;
+      box-shadow: 0 8px 32px #00000022;
+    }
+
+    .btn.secondary:hover{ 
+      transform: translateY(-2px); 
+      background: linear-gradient(135deg, #ffffff22, #ffffff15);
+      box-shadow: 0 12px 32px #00000033;
+    }
+
+    .footer{ 
+      margin-top: 32px; 
+      text-align:center;
+      font-size:13px; 
+      color:#9ca3cc; 
+      font-weight:500;
+      opacity:.7;
+    }
+
+    .quote-section{
+      margin: 32px 0;
+      padding: 24px;
+      background: linear-gradient(135deg, #ffffff08, #ffffff04);
+      border-radius: 20px;
+      border: 1px solid #ffffff15;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before{
+      content: '"';
+      position: absolute;
+      top: -10px; left: 10px;
+      font-size: 80px;
+      color: var(--accent);
+      opacity: .3;
+      font-family: serif;
+    }
+
+    .quote{
+      font-style: italic;
+      font-size: clamp(16px, 2.8vw, 20px);
+      color: var(--accent-4);
+      line-height: 1.6;
+      text-align: center;
+      margin: 0;
+      font-weight: 500;
+    }
+
+    /* Enhanced floating elements */
+    .doodles{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    
+    .d{ 
+      position:absolute; font-weight:900; 
+      background: linear-gradient(45deg, var(--accent), var(--accent-2));
+      -webkit-background-clip:text; background-clip:text;
+      color: transparent;
+      opacity:.4; 
+      filter: drop-shadow(0 2px 4px #00000033);
+      font-size: 24px;
+    }
+
+    @keyframes floatUp { 
+      to{ transform: translateY(-120vh) rotate(720deg) scale(.5) } 
+    }
+
+    /* Enhanced confetti */
+    .confetti{ 
+      position:fixed; top:-20px; 
+      border-radius: 4px;
+      opacity:.9; will-change: transform;
+    }
+
+    /* Improved sparkles */
+    .sparkle{ 
+      position:absolute; 
+      width:8px; height:8px; 
+      border-radius:50%;
+      background: radial-gradient(circle, #fff, var(--accent) 40%, transparent 70%); 
+      animation: twinkle 2.5s ease-in-out infinite;
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    @keyframes twinkle{ 
+      0%,100%{ transform: scale(.4) rotate(0deg); opacity:.4 }
+      25%{ transform: scale(.8) rotate(90deg); opacity:.8 }
+      50%{ transform: scale(1.2) rotate(180deg); opacity:1 }
+      75%{ transform: scale(.8) rotate(270deg); opacity:.8 }
+    }
+
+    /* Responsive improvements */
+    @media (max-width: 640px) {
+      .header { justify-content: center; text-align: center; }
+      .student-info { text-align: center; }
+      .actions { justify-content: center; }
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg1); }
+    ::-webkit-scrollbar-thumb { 
+      background: linear-gradient(var(--accent), var(--accent-3)); 
+      border-radius: 4px; 
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb" aria-hidden="true"></div>
+  
+  <div class="container">
+    <main class="card" id="card">
+      <div class="shine" aria-hidden="true"></div>
+
+      <div class="header">
+        <div class="date-badge">
+          <span>📅</span>
+          <span>5 September • Teacher's Day</span>
+        </div>
+        <div class="student-info">
+          <div><strong>Vansh Garg</strong></div>
+          <div>Diploma CSE - First Year</div>
+        </div>
+      </div>
+
+      <h1 class="gradient-text">
+        <span class="type" id="type"></span>
+      </h1>
+      
+      <div class="subtitle">From your grateful student 🎓</div>
+
+      <div class="quote-section">
+        <p class="quote">
+          "A teacher affects eternity; they can never tell where their influence stops."
+        </p>
+      </div>
+
+      <p class="msg">
+        To the mentor who transformed complex concepts into clear understanding, 
+        who turned our doubts into confidence, and who believed in us even when we didn't believe in ourselves —
+        your dedication shapes not just our minds, but our futures. 
+      </p>
+
+      <p class="msg">
+        Every lesson you taught, every doubt you cleared, and every encouragement you gave 
+        has been a stepping stone in our journey. Thank you for being more than a teacher — 
+        for being a guide, a mentor, and an inspiration.
+      </p>
+
+      <p class="thanks">Thank you for everything, Ma'am! ✨</p>
+      <p class="sign">— With heartfelt gratitude and respect, Vansh</p>
+
+      <div class="actions">
+        <button class="btn primary" id="celebrateBtn">🎉 Celebrate</button>
+        <button class="btn secondary" id="shareBtn">📤 Share Message</button>
+        <button class="btn secondary" id="musicBtn">🎵 Play Melody</button>
+        <button class="btn secondary" id="surpriseBtn">✨ Surprise</button>
+      </div>
+
+      <div class="footer">
+        <div>Crafted with 💙 using HTML • CSS • JavaScript</div>
+        <div style="margin-top:8px; font-size:11px;">Special Teachers Day 2024 Edition</div>
+      </div>
+
+      <div class="doodles" aria-hidden="true" id="doodles"></div>
+      <div id="sparkles"></div>
+    </main>
+  </div>
+
+<script>
+  // Enhanced 3D tilt with smoother animation
+  const card = document.getElementById('card');
+  const shine = card.querySelector('.shine');
+  
+  card.addEventListener('mousemove', (e)=>{
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const centerX = r.width / 2, centerY = r.height / 2;
+    const rx = ((y - centerY) / centerY) * -8;
+    const ry = ((x - centerX) / centerX) * 8;
+    
+    card.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(20px)`;
+    shine.style.setProperty('--mx', (x/r.width*100)+'%');
+    shine.style.setProperty('--my', (y/r.height*100)+'%');
+  });
+  
+  card.addEventListener('mouseleave', ()=>{
+    card.style.transform = 'perspective(1200px) rotateX(0) rotateY(0) translateZ(0)';
+  });
+
+  // Enhanced typewriter with more realistic timing
+  const typeEl = document.getElementById('type');
+  const fullText = "Happy Teacher's Day, Ma'am!";
+  let i = 0;
+  typeEl.textContent = '';
+  
+  const typeSpeed = (char, index) => {
+    if(char === ' ') return 100;
+    if('.,!?'.includes(char)) return 200;
+    return 80 + Math.random() * 40;
+  };
+  
+  const typer = () => {
+    if(i < fullText.length){
+      typeEl.textContent = fullText.slice(0, i + 1);
+      const nextChar = fullText[i];
+      setTimeout(typer, typeSpeed(nextChar, i));
+      i++;
+    } else {
+      // Enhanced caret blinking
+      setTimeout(() => {
+        typeEl.style.borderRightColor = 'transparent';
+        setInterval(()=>{
+          typeEl.style.borderRightColor = 
+            typeEl.style.borderRightColor === 'transparent' ? 'var(--accent)' : 'transparent';
+        }, 800);
+      }, 1000);
+    }
+  };
+  
+  setTimeout(typer, 500);
+
+  // Enhanced floating doodles with CSE-themed symbols
+  const doodles = document.getElementById('doodles');
+  const symbols = [
+    // Academic & CSE symbols
+    'A+', '{}', '</>', '∞', 'π', '∑', '∫', 'α', 'β', 'λ',
+    // Programming & tech
+    'HTML', 'CSS', 'JS', 'C++', 'SQL', 'API', 'UI', 'DB',
+    // Math & logic
+    '≠', '≤', '≥', '→', '∴', '∀', '∃', '∪', '∩', '⊕',
+    // General academic
+    '★', '♥', '✓', '✿', '⚡', '🎯', '🚀', '💡', '🔥', '✨'
+  ];
+  
+  function spawnDoodle(){
+    const d = document.createElement('div');
+    d.className = 'd';
+    d.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    
+    const left = Math.random() * 100;
+    const size = 16 + Math.random() * 20;
+    const dur = 12 + Math.random() * 8;
+    const delay = -Math.random() * dur;
+    const rotation = Math.random() * 360;
+    
+    d.style.left = left + 'vw';
+    d.style.bottom = '-15vh';
+    d.style.fontSize = size + 'px';
+    d.style.transform = `rotate(${rotation}deg)`;
+    d.style.animation = `floatUp ${dur}s linear ${delay}s infinite`;
+    
+    doodles.appendChild(d);
+    setTimeout(() => d.remove(), (dur + 3) * 1000);
+  }
+  
+  // Initial burst
+  for(let k = 0; k < 30; k++) {
+    setTimeout(spawnDoodle, Math.random() * 3000);
+  }
+  setInterval(spawnDoodle, 800);
+
+  // Enhanced sparkles with better positioning
+  const sparkWrap = document.getElementById('sparkles');
+  function sparkleBurst(){
+    for(let s = 0; s < 15; s++){
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = (Math.random() * 85 + 7.5) + '%';
+      sp.style.top = (Math.random() * 85 + 7.5) + '%';
+      sp.style.animationDelay = (Math.random() * 2) + 's';
+      sparkWrap.appendChild(sp);
+      setTimeout(() => sp.remove(), 2800);
+    }
+  }
+  
+  setInterval(sparkleBurst, 2000);
+  sparkleBurst(); // Initial burst
+
+  // Enhanced confetti with better physics
+  const colors = ['#10f5a8', '#ff6b9d', '#4dabf7', '#ffd43b', '#9775fa', '#06ffa5'];
+  const shapes = ['square', 'circle', 'triangle'];
+  
+  function confettiBurst(count = 200){
+    for(let c = 0; c < count; c++){
+      const el = document.createElement('div');
+      el.className = 'confetti';
+      
+      const shape = shapes[Math.floor(Math.random() * shapes.length)];
+      const size = 6 + Math.random() * 8;
+      
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.background = colors[Math.floor(Math.random() * colors.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      
+      if(shape === 'circle') el.style.borderRadius = '50%';
+      else if(shape === 'triangle') {
+        el.style.width = '0';
+        el.style.height = '0';
+        el.style.borderLeft = size/2 + 'px solid transparent';
+        el.style.borderRight = size/2 + 'px solid transparent';
+        el.style.borderBottom = size + 'px solid ' + el.style.background;
+        el.style.background = 'transparent';
+      }
+      
+      const fall = 8 + Math.random() * 6;
+      const sway = (Math.random() > 0.5 ? 1 : -1) * (30 + Math.random() * 60);
+      const spin = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 540);
+      
+      document.body.appendChild(el);
+      
+      el.animate([
+        { 
+          transform: `translate(0, -20px) rotate(0deg)`,
+          opacity: 1 
+        },
+        { 
+          transform: `translate(${sway}px, 50vh) rotate(${spin/2}deg)`,
+          opacity: 0.8
+        },
+        { 
+          transform: `translate(${sway*1.5}px, 110vh) rotate(${spin}deg)`,
+          opacity: 0 
+        }
+      ], { 
+        duration: fall * 1000, 
+        easing: 'cubic-bezier(.25,.46,.45,.94)' 
+      });
+      
+      setTimeout(() => el.remove(), fall * 1000);
+    }
+  }
+  
+  // Auto confetti on load
+  setTimeout(() => confettiBurst(150), 800);
+
+  // Enhanced button interactions
+  document.getElementById('celebrateBtn').addEventListener('click', () => {
+    confettiBurst(250);
+    // Add celebration text animation
+    const btn = document.getElementById('celebrateBtn');
+    const original = btn.textContent;
+    btn.textContent = '🎊 Celebrating!';
+    setTimeout(() => btn.textContent = original, 2000);
+  });
+
+  // Enhanced share functionality
+  const shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', async () => {
+    const text = `Happy Teacher's Day! 🌟\n\nFrom: Vansh Garg (Diploma CSE - First Year)\n\nTo the mentor who turned lessons into curiosity and efforts into confidence — thank you for your patience, guidance, and the countless ways you help us grow every day.\n\nWith heartfelt gratitude! ✨`;
+    
+    if(navigator.share){
+      try{ 
+        await navigator.share({ 
+          title: "Teacher's Day Wishes from Vansh", 
+          text,
+          url: window.location.href 
+        }); 
+      }
+      catch(e){ 
+        console.log('Share cancelled or failed');
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(text);
+        shareBtn.innerHTML = '✅ Copied!';
+        setTimeout(() => shareBtn.innerHTML = '📤 Share Message', 2000);
+      } catch(e) {
+        // Fallback for older browsers
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        shareBtn.innerHTML = '✅ Copied!';
+        setTimeout(() => shareBtn.innerHTML = '📤 Share Message', 2000);
+      }
+    }
+  });
+
+  // Enhanced musical chime with chord progression
+  const musicBtn = document.getElementById('musicBtn');
+  let audioContext;
+  
+  musicBtn.addEventListener('click', () => {
+    if(!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    
+    const now = audioContext.currentTime;
+    
+    // Beautiful chord progression: C - Am - F - G - C
+    const chords = [
+      { notes: [261.63, 329.63, 392.00], time: 0.0 }, // C major
+      { notes: [220.00, 261.63, 329.63], time: 0.4 }, // A minor  
+      { notes: [174.61, 220.00, 261.63], time: 0.8 }, // F major
+      { notes: [196.00, 246.94, 293.66], time: 1.2 }, // G major
+      { notes: [261.63, 329.63, 392.00, 523.25], time: 1.6 }, // C major (higher)
+    ];
+    
+    chords.forEach((chord, i) => {
+      chord.notes.forEach((freq, j) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        
+        const startTime = now + chord.time;
+        const duration = i === chords.length - 1 ? 1.2 : 0.6;
+        
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(0.1, startTime + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+        
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.1);
+      });
+    });
+    
+    musicBtn.innerHTML = '🎵 Playing...';
+    setTimeout(() => musicBtn.innerHTML = '🎵 Play Melody', 2200);
+  });
+
+  // New surprise button functionality
+  const surpriseBtn = document.getElementById('surpriseBtn');
+  surpriseBtn.addEventListener('click', () => {
+    // Random surprise effects
+    const surprises = [
+      () => {
+        // Color theme change
+        document.documentElement.style.setProperty('--accent', '#ff6b9d');
+        document.documentElement.style.setProperty('--accent-3', '#ffd43b');
+        setTimeout(() => {
+          document.documentElement.style.setProperty('--accent', '#10f5a8');
+          document.documentElement.style.setProperty('--accent-3', '#4dabf7');
+        }, 3000);
+      },
+      () => {
+        // Mega confetti burst
+        confettiBurst(400);
+        setTimeout(() => confettiBurst(200), 1000);
+      },
+      () => {
+        // Sparkle explosion
+        for(let i = 0; i < 3; i++) {
+          setTimeout(sparkleBurst, i * 300);
+        }
+      },
+      () => {
+        // Card spin animation
+        card.style.animation = 'spin 2s ease-in-out';
+        setTimeout(() => card.style.animation = '', 2000);
+      }
+    ];
+    
+    const randomSurprise = surprises[Math.floor(Math.random() * surprises.length)];
+    randomSurprise();
+    
+    surpriseBtn.innerHTML = '🌟 Surprised!';
+    setTimeout(() => surpriseBtn.innerHTML = '✨ Surprise', 2000);
+  });
+
+  // Accessibility: Respect reduced motion preferences
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prefersReducedMotion) {
+    document.querySelectorAll('*').forEach(el => {
+      el.style.animationDuration = '0.01ms';
+      el.style.transitionDuration = '0.01ms';
+    });
+  }
+
+  // Dynamic background color shifting
+  let hue = 0;
+  setInterval(() => {
+    hue += 0.5;
+    if(hue > 360) hue = 0;
+    document.documentElement.style.setProperty('--bg-accent', `hsl(${hue}, 70%, 15%)`);
+  }, 100);
+
+  // Interactive cursor trail effect
+  const trail = [];
+  const maxTrail = 20;
+  
+  document.addEventListener('mousemove', (e) => {
+    if(trail.length >= maxTrail) {
+      const oldest = trail.shift();
+      oldest.remove();
+    }
+    
+    const dot = document.createElement('div');
+    dot.style.cssText = `
+      position: fixed;
+      left: ${e.clientX}px;
+      top: ${e.clientY}px;
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.8;
+      animation: fadeTrail 0.8s ease-out forwards;
+    `;
+    
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fadeTrail {
+        to { 
+          opacity: 0;
+          transform: scale(0.1);
+        }
+      }
+    `;
+    
+    if(!document.head.querySelector('[data-trail-style]')) {
+      style.setAttribute('data-trail-style', 'true');
+      document.head.appendChild(style);
+    }
+    
+    document.body.appendChild(dot);
+    trail.push(dot);
+    
+    setTimeout(() => {
+      if(dot.parentNode) dot.remove();
+    }, 800);
+  });
+
+  // Easter egg: Konami code detection
+  const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+  let konamiIndex = 0;
+  
+  document.addEventListener('keydown', (e) => {
+    if(e.code === konamiCode[konamiIndex]) {
+      konamiIndex++;
+      if(konamiIndex === konamiCode.length) {
+        // Secret rainbow mode!
+        document.body.style.filter = 'hue-rotate(0deg)';
+        let rainbowHue = 0;
+        const rainbowInterval = setInterval(() => {
+          rainbowHue += 10;
+          document.body.style.filter = `hue-rotate(${rainbowHue}deg)`;
+          if(rainbowHue >= 360) {
+            clearInterval(rainbowInterval);
+            document.body.style.filter = 'none';
+          }
+        }, 100);
+        
+        confettiBurst(500);
+        konamiIndex = 0;
+        
+        // Show secret message
+        const secretMsg = document.createElement('div');
+        secretMsg.innerHTML = '🎊 Secret Rainbow Mode Activated! 🌈';
+        secretMsg.style.cssText = `
+          position: fixed;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          background: linear-gradient(45deg, #ff6b9d, #4dabf7, #10f5a8, #ffd43b);
+          color: white;
+          padding: 20px 30px;
+          border-radius: 15px;
+          font-weight: bold;
+          font-size: 18px;
+          z-index: 10000;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+          animation: bounceIn 0.5s ease-out;
+        `;
+        
+        document.body.appendChild(secretMsg);
+        setTimeout(() => secretMsg.remove(), 3000);
+      }
+    } else {
+      konamiIndex = 0;
+    }
+  });
+
+  // Add bounce animation for secret message
+  const bounceStyle = document.createElement('style');
+  bounceStyle.textContent = `
+    @keyframes bounceIn {
+      0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.05); }
+      70% { transform: translate(-50%, -50%) scale(0.9); }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+  `;
+  document.head.appendChild(bounceStyle);
+
+  // Performance optimization: Pause animations when tab is not visible
+  document.addEventListener('visibilitychange', () => {
+    const elements = document.querySelectorAll('*');
+    if(document.hidden) {
+      elements.forEach(el => {
+        if(el.style.animationPlayState !== 'paused') {
+          el.style.animationPlayState = 'paused';
+        }
+      });
+    } else {
+      elements.forEach(el => {
+        if(el.style.animationPlayState === 'paused') {
+          el.style.animationPlayState = 'running';
+        }
+      });
+    }
+  });
+
+  // Auto-save user interactions (without localStorage)
+  let interactions = {
+    celebrateClicks: 0,
+    shareClicks: 0,
+    musicPlays: 0,
+    surprises: 0
+  };
+
+  // Update button click tracking
+  document.getElementById('celebrateBtn').addEventListener('click', () => {
+    interactions.celebrateClicks++;
+    if(interactions.celebrateClicks === 5) {
+      // Special milestone celebration
+      confettiBurst(1000);
+      const milestone = document.createElement('div');
+      milestone.innerHTML = '🏆 Celebration Master! 5 celebrations completed!';
+      milestone.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(45deg, #10f5a8, #4dabf7);
+        color: #0a0f1e;
+        padding: 15px 20px;
+        border-radius: 12px;
+        font-weight: bold;
+        z-index: 10000;
+        box-shadow: 0 8px 25px rgba(16,245,168,0.3);
+        animation: slideInRight 0.5s ease-out;
+      `;
+      document.body.appendChild(milestone);
+      setTimeout(() => milestone.remove(), 4000);
+    }
+  });
+
+  // Add slide animation
+  const slideStyle = document.createElement('style');
+  slideStyle.textContent = `
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+  `;
+  document.head.appendChild(slideStyle);
+
+  // Final touch: Add loading animation completion
+  setTimeout(() => {
+    document.body.style.opacity = '1';
+    card.style.transform = 'perspective(1200px) rotateX(0) rotateY(0) translateZ(0) scale(1)';
+  }, 100);
+
+  console.log('🎉 Enhanced Teacher\'s Day Card loaded successfully!');
+  console.log('💡 Try the Konami code: ↑↑↓↓←→←→BA for a secret surprise!');
+</script>
+</body>
+  </html>
